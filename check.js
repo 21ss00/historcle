@@ -1,6 +1,7 @@
 // node historcle/check.js  — validates the event data and the scoring rules
 var assert = require("assert");
 var H = require("./logic.js");
+require("./data2.js");
 var E = require("./data.js").map(H.parse);
 
 var names = new Set();

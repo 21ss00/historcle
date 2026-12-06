@@ -238,3 +238,4 @@ dialog dt { font-weight:500; margin-top:10px; } dialog dd { margin:2px 0 0; colo
   .room, .archive { padding:80px 18px 30px; }
 }
 @media (prefers-reduced-motion:reduce) { .astro, .ticker div, .scroll-cue i, .cell { animation:none; } }
+.scene > .field { z-index:10; }
