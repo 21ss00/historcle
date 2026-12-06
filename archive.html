@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive · Historcle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero short">
+  <div class="light" aria-hidden="true"></div>
+  <canvas class="embers" data-n="50" aria-hidden="true"></canvas>
+  <svg class="astro" viewBox="-200 -200 400 400" aria-hidden="true">
+    <circle r="190" class="a1"/><circle r="176" class="a2"/><circle r="150" class="a1"/><circle r="96" class="a1"/>
+    <g class="astro-text"></g>
+    <path d="M0-190V190M-190 0H190M-134-134L134 134M134-134L-134 134" class="a1"/>
+  </svg>
+  <nav class="top">
+    <div class="tabs"><a href="index.html">Play</a><a href="eras.html">Eras</a><a href="archive.html" aria-current="page">Archive</a></div>
+    <a class="logo" href="index.html">historcle</a>
+    <div class="icons"><span class="puzzle-no muted"></span></div>
+  </nav>
+  <div class="hero-copy">
+    <p class="eyebrow">Your archive</p>
+    <h1>Recovered<br><em>events</em></h1>
+  </div>
+</header>
+
+<section class="archive scene">
+  <div class="room-head center">
+    <div>
+      <div class="nums" id="archStats"></div>
+      <p class="lede" id="archCount"></p>
+      <div class="progress" aria-hidden="true"><i id="archBar"></i></div>
+    </div>
+    <div class="modes">
+      <div class="seg" id="era"><button data-v="bce">BCE</button><button data-v="ce">CE</button><button data-v="all">All of history</button></div>
+    </div>
+  </div>
+  <div id="shelves"></div>
+</section>
+
+<footer class="foot-bar">
+  <span class="logo small">historcle</span>
+  <span>Hover a recovered card to read its clue again.</span>
+  <span><a href="index.html">Play</a> · <a href="eras.html">Eras</a></span>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="shared.js"></script>
+<script src="archive.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historcle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <a href="#play">Today's puzzle resets at midnight</a>
+  <a href="archive.html">282 events, from 3100 BCE to now</a>
+  <button id="announceX" aria-label="Close banner">&times;</button>
+</div>
+
+<header class="hero">
+  <div class="light" aria-hidden="true"></div>
+  <canvas class="embers" data-n="70" aria-hidden="true"></canvas>
+  <svg class="astro" viewBox="-200 -200 400 400" aria-hidden="true">
+    <circle r="190" class="a1"/><circle r="176" class="a2"/><circle r="150" class="a1"/>
+    <circle r="96" class="a1"/><circle r="40" class="a1"/>
+    <g class="astro-text"></g>
+    <path d="M0-190V190M-190 0H190M-134-134L134 134M134-134L-134 134" class="a1"/>
+    <ellipse rx="150" ry="60" class="a1"/><ellipse rx="60" ry="150" class="a1"/>
+  </svg>
+
+  <nav class="top">
+    <div class="tabs"><a href="index.html" aria-current="page">Play</a><a href="eras.html">Eras</a><a href="archive.html">Archive</a></div>
+    <a class="logo" href="index.html">historcle</a>
+    <div class="icons">
+      <button class="icon" data-open="help" aria-label="How to play">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.7M12 17h.01"/></svg>
+      </button>
+      <button class="icon" data-open="stats" aria-label="Your stats">
+        <svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6M3 20h18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="hero-copy">
+    <p class="eyebrow">One moment from the past, every single day</p>
+    <h1>Guess the moment<br><em>that made history</em></h1>
+    <a class="cta" href="#play">Start today's puzzle</a>
+  </div>
+
+  <div class="tag" aria-label="Today's puzzle">
+    <small>Daily puzzle</small>
+    <b class="puzzle-no">No. 1</b>
+    <small id="puzzleDate"></small>
+  </div>
+  <a class="scroll-cue" href="#play">Play<i></i></a>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+<section id="play" class="room scene">
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="room-head center">
+    <div>
+      <p class="eyebrow">The reading room</p>
+      <h2 id="roomTitle">Today's puzzle</h2>
+      <p class="lede" id="roomLede"></p>
+      <p class="ornament" aria-hidden="true">✦</p>
+    </div>
+    <div class="modes">
+      <div class="seg" id="era"><button data-v="bce">BCE</button><button data-v="ce">CE</button><button data-v="all">All of history</button></div>
+      <div class="seg" id="tier"><button data-v="n">Normal</button><button data-v="h">Hard</button></div>
+      <div class="seg" id="kind"><button data-v="daily">Daily</button><button data-v="free">Endless</button></div>
+    </div>
+  </div>
+
+  <div class="field">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+    <input id="q" placeholder="Name an event: a battle, a treaty, a famine…" autocomplete="off" role="combobox" aria-controls="list" aria-expanded="false">
+    <ul id="list" role="listbox" hidden></ul>
+  </div>
+  <div class="status">
+    <div class="pips" id="pips" aria-hidden="true"></div>
+    <span id="count"></span>
+    <button class="link" id="hint" disabled></button>
+  </div>
+  <p id="clue" hidden></p>
+
+  <div class="scroll">
+    <div class="grid" id="grid">
+      <div class="head">Event</div><div class="head">Where</div><div class="head">When <i>20 yr</i></div><div class="head">Type</div>
+      <div class="head">Scale</div><div class="head">Length</div><div class="head">Deaths</div><div class="head">Driver</div>
+    </div>
+    <p class="empty" id="empty">Your guesses will line up here. Start anywhere. A battle you know is a fine first guess.</p>
+  </div>
+
+  <div id="end" hidden></div>
+</section>
+
+<footer class="foot scene">
+  <canvas class="embers" aria-hidden="true"></canvas>
+  <svg class="astro small" viewBox="-200 -200 400 400" aria-hidden="true">
+    <circle r="190" class="a1"/><circle r="176" class="a2"/><circle r="150" class="a1"/><circle r="96" class="a1"/>
+    <path d="M0-190V190M-190 0H190M-134-134L134 134M134-134L-134 134" class="a1"/>
+  </svg>
+  <p class="eyebrow">Next puzzle in</p>
+  <p class="countdown" id="countdown">--:--:--</p>
+  <h2>History doesn't repeat.<br><em>Tomorrow's puzzle does.</em></h2>
+  <a class="cta" href="eras.html">Explore the eras</a>
+  <div class="foot-bar">
+    <span class="logo small">historcle</span>
+    <span>Death tolls and dates are rough historian estimates. Argue about them with friends.</span>
+    <span><a href="eras.html">Eras</a> · <a href="archive.html">Archive</a></span>
+  </div>
+</footer>
+
+<dialog id="help">
+  <button class="x" data-close aria-label="Close">&times;</button>
+  <p class="eyebrow">How to play</p>
+  <h3>Find the event in eight guesses</h3>
+  <p>Type any event from the era you picked. Every guess shows how close it is to the answer.</p>
+  <ul class="legend">
+    <li><span class="k hit"></span>Exact match</li>
+    <li><span class="k near"></span>Close</li>
+    <li><span class="k miss"></span>Not it</li>
+  </ul>
+  <dl>
+    <dt>Where</dt><dd>Yellow if the continents overlap (some events span several).</dd>
+    <dt>When</dt><dd>Green inside the same 20-year window, yellow within 100 years. The arrow points toward the answer.</dd>
+    <dt>Type</dt><dd>Yellow for the same family: conflict, politics, catastrophe or culture.</dd>
+    <dt>Scale · Length · Deaths</dt><dd>Yellow when one step off. Arrows mean bigger, longer or deadlier.</dd>
+    <dt>Driver</dt><dd>What pushed it: power, religion, money, ideas, or nature and accident.</dd>
+  </dl>
+  <p>Normal answers are well known. Hard answers are the deep cuts. A clue unlocks after four guesses.</p>
+</dialog>
+
+<dialog id="stats">
+  <button class="x" data-close aria-label="Close">&times;</button>
+  <p class="eyebrow">Your record</p>
+  <h3>Statistics</h3>
+  <div class="nums" id="nums"></div>
+  <p class="eyebrow">Guess distribution</p>
+  <div class="dist" id="dist"></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="shared.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

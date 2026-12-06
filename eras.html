@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eras · Historcle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero short">
+  <div class="light" aria-hidden="true"></div>
+  <canvas class="embers" data-n="50" aria-hidden="true"></canvas>
+  <svg class="astro" viewBox="-200 -200 400 400" aria-hidden="true">
+    <circle r="190" class="a1"/><circle r="176" class="a2"/><circle r="150" class="a1"/><circle r="96" class="a1"/>
+    <g class="astro-text"></g>
+    <path d="M0-190V190M-190 0H190M-134-134L134 134M134-134L-134 134" class="a1"/>
+  </svg>
+  <nav class="top">
+    <div class="tabs"><a href="index.html">Play</a><a href="eras.html" aria-current="page">Eras</a><a href="archive.html">Archive</a></div>
+    <a class="logo" href="index.html">historcle</a>
+    <div class="icons"><span class="puzzle-no muted"></span></div>
+  </nav>
+  <div class="hero-copy">
+    <p class="eyebrow">Three ways in</p>
+    <h1>Pick your<br><em>stretch of time</em></h1>
+  </div>
+</header>
+
+<section class="eras scene" id="eras">
+  <div class="era-cards">
+    <button class="era-card c-bce" data-era="bce">
+      <span class="numeral">I</span>
+      <small>3100 BCE to 1 BCE</small>
+      <b>Before the common era</b>
+      <span class="desc">Pharaohs, Greek hoplites, Qin emperors and the end of the Roman Republic.</span>
+      <span class="go">Play BCE <i data-count="bce"></i></span>
+    </button>
+    <button class="era-card c-ce" data-era="ce">
+      <span class="numeral">II</span>
+      <small>1 CE to today</small>
+      <b>The common era</b>
+      <span class="desc">Crusades, revolutions, world wars, space races and molasses floods.</span>
+      <span class="go">Play CE <i data-count="ce"></i></span>
+    </button>
+    <button class="era-card c-all" data-era="all">
+      <span class="numeral">III</span>
+      <small>Everything, all at once</small>
+      <b>All of history</b>
+      <span class="desc">Five thousand years in one search box. The When column does a lot of work here.</span>
+      <span class="go">Play everything <i data-count="all"></i></span>
+    </button>
+  </div>
+</section>
+
+<section class="spotlight scene">
+  <div class="glow g2" aria-hidden="true"></div>
+  <canvas class="embers" aria-hidden="true"></canvas>
+  <p class="eyebrow">From the archive · <span id="spotEra"></span></p>
+  <blockquote id="spotClue"></blockquote>
+  <p class="spot-ans" id="spotAns" hidden></p>
+  <div class="spot-actions">
+    <button class="cta" id="spotReveal">Reveal the event</button>
+    <button class="cta dim" id="spotNext">Another one</button>
+  </div>
+</section>
+
+<section class="steps scene">
+  <div class="room-head center">
+    <div>
+      <p class="eyebrow">How a round goes</p>
+      <h2>Four moves to <em>the answer</em></h2>
+      <p class="ornament" aria-hidden="true">✦</p>
+    </div>
+  </div>
+  <ol class="step-list">
+    <li><span class="numeral">I</span><b>Guess anything</b><p>A battle you know, a famine, a treaty. Every event from the era is fair game.</p></li>
+    <li><span class="numeral">II</span><b>Read the tiles</b><p>Green is exact, yellow is close, arrows point toward the answer in time, scale and deaths.</p></li>
+    <li><span class="numeral">III</span><b>Narrow it down</b><p>Lock the continent, then the 20-year window, then the type. Four guesses in, a clue unlocks.</p></li>
+    <li><span class="numeral">IV</span><b>Fill the shelves</b><p>Every solve goes into your archive. Come back tomorrow for a new one.</p></li>
+  </ol>
+</section>
+
+<footer class="foot-bar">
+  <span class="logo small">historcle</span>
+  <span>Death tolls and dates are rough historian estimates. Argue about them with friends.</span>
+  <span><a href="index.html">Play</a> · <a href="archive.html">Archive</a></span>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="shared.js"></script>
+<script src="eras.js"></script>
+</body>
+</html>
